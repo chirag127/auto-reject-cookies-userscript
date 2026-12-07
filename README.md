@@ -18,6 +18,20 @@ Auto-updates on every push via the `@updateURL` metadata.
 2. Retries every 500ms for 5s to catch banners mounted late (React/Vue/GTM injections)
 3. First visible match wins — clicks it and stops
 
+## Run and test
+
+No build and no dependencies. Check syntax with:
+
+```sh
+node --check auto-reject-cookies.user.js
+```
+
+To test, enable "Log hits to console" and open a site with a cookie banner. See [okf/commands.md](okf/commands.md).
+
+## Configuration
+
+Settings are stored with `GM_setValue`: `enabled` (default on) and `logHits` (default off). Toggle them from the menu below. To add a banner, edit `SELECTORS` or `TEXT_PATTERNS` in the script.
+
 ## Settings
 
 Open the Tampermonkey/Violentmonkey/ScriptCat menu (puzzle-piece icon → this script's name):
@@ -32,6 +46,12 @@ Open the Tampermonkey/Violentmonkey/ScriptCat menu (puzzle-piece icon → this s
 - **Shadow-DOM banners** — `querySelectorAll` doesn't pierce closed shadow roots. Some CMPs (rare) hide their DOM this way.
 - **Iframe banners** — cross-origin iframes are out of reach. Same-origin iframes need `@match` per host or an explicit iterate.
 - **False positives on `.call`** — TrustArc uses the class `.call` which is vague; if a non-CMP site ships a `.call` button that happens to be visible early, we'd click it. Rare in practice.
+
+## Project layout
+
+- `auto-reject-cookies.user.js`: the whole script.
+- `okf/`: knowledge bundle (architecture, commands, decisions).
+- `LICENSE`: MIT.
 
 ## License
 

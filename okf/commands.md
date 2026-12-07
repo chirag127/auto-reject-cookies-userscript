@@ -3,6 +3,8 @@ type: Reference
 description: Commands to install and check the userscript.
 tags: [userscript, commands]
 generated: {by: claude-code, at: 2026-12-07}
+verified: 2026-12-07
+sources: ["auto-reject-cookies.user.js:1-17 (metadata)"]
 ---
 
 # Commands

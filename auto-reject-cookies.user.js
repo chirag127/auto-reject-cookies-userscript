@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Auto-reject cookie banners
 // @namespace    https://github.com/chirag127/userscripts
-// @version      0.1.0
+// @version      0.1.1
 // @description  Auto-click the "reject all" button on cookie consent banners (OneTrust, Cookiebot, TrustArc, Osano, Didomi + generic fallbacks). Why: opt-out is the sane default; manual clicks per site are noise.
 // @author       chirag127
 // @match        *://*/*
@@ -42,7 +42,10 @@
   if (!settings.enabled) return
 
   // ---- selectors ----------------------------------------------------------
-  // Vendor-specific first (fewest false positives), then generic fallbacks.
+  // Order matters: the first visible match wins per attempt. OneTrust first
+  // (highest confidence), then the generic reject-id fallback, then the
+  // remaining vendor selectors (Cookiebot, TrustArc, Osano, Didomi), then
+  // aria-label fallbacks.
   const SELECTORS = [
     '#onetrust-reject-all-handler',
     'button[id*="reject" i]',
@@ -100,11 +103,13 @@
 
   // Retry every 500ms for 5s — banners often mount after document-idle
   // (React/Vue mounts, GTM tag manager injections, iframe embeds).
+  // A successful click stops all further attempts so a banner is clicked
+  // at most once per page load, including a click on the first attempt.
+  if (tryClick()) return
   let attempts = 0
   const MAX_ATTEMPTS = 10
   const iv = setInterval(() => {
     attempts++
     if (tryClick() || attempts >= MAX_ATTEMPTS) clearInterval(iv)
   }, 500)
-  tryClick()
 })()

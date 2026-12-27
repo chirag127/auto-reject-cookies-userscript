@@ -16,7 +16,7 @@ Updates arrive through the `@updateURL` metadata, but only when `@version` is bu
 
 1. Page loads → at `document-idle` the script scans once for a reject-all button
 2. It then retries every 500 ms, up to 10 more times (11 attempts, about 5 s), to catch banners mounted late (React/Vue/GTM injections)
-3. On each attempt the first visible match wins and is clicked. A successful interval attempt stops the retries, but a success on the first (immediate) attempt does not, so a later attempt may click again if a match is still visible
+3. On each attempt the first visible match wins and is clicked. A successful click on the immediate attempt stops all further retries, so a banner is clicked at most once per page load. An interval success also stops retries.
 
 ## Run and test
 

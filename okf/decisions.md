@@ -9,10 +9,10 @@ sources: ["auto-reject-cookies.user.js:4-16 (metadata)", "auto-reject-cookies.us
 
 # Decisions
 
-- **Selector order.** The code comment (user.js:45) says vendor selectors come first for fewest false positives. In practice the generic `button[id*="reject" i]` is 2nd, after OneTrust and ahead of Cookiebot, TrustArc, Osano and Didomi.
+- **Selector order.** OneTrust first, then the generic `button[id*="reject" i]` fallback, then Cookiebot, TrustArc `.call`, Osano and Didomi, then `aria-label`. The code comment now matches the actual order.
 - **Text match only as fallback.** It runs only when no selector matches. Text over 40 characters is skipped to avoid long links.
 - **Retry for about 5 s.** Banners often mount after `document-idle` (React/Vue, GTM, embeds). One immediate attempt plus up to 10 at 500 ms: 11 attempts.
-- **First visible match wins per attempt.** An interval success stops retries; an immediate-call success does not, so more than one click per page is possible.
+- **One click per page load.** A successful click on the immediate attempt stops retries entirely, so a banner is clicked at most once per page load. An interval success also stops retries.
 - **Settings reload the page.** Toggling a menu entry calls `location.reload()` so the new value applies.
 - **Runs on all sites.** `@match *://*/*`; the kill switch is the opt-out.
-- **Auto-update.** `@updateURL` and `@downloadURL` point to the `main` branch raw file. Managers only update when `@version` increases (now `0.1.0`).
+- **Auto-update.** `@updateURL` and `@downloadURL` point to the `main` branch raw file. Managers only update when `@version` increases (now `0.1.1`).
